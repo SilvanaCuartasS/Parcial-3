@@ -1,31 +1,27 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-interface Auth {
-  user: User | null;
-}
 
-interface User {
-  id: string;
+type InitialState = {
   name: string;
   email: string;
-}
+};
 
-const initialState: Auth = {
-  user: null,
+//Estado inicial
+const initialState: InitialState = {
+  name: "",
+  email: "",
 };
 
 export const AuthSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    logout: (state) => {
-      state.user = null;
-    },
-    saveAuth: (state, action: PayloadAction<User>) => {
-      state.user = action.payload;
+
+    setNameState: (state, action: PayloadAction<string>) => {
+      state.name = action.payload;
     },
   },
 });
 
-export const { logout, saveAuth } = AuthSlice.actions;
+export const { setNameState } = AuthSlice.actions;
 export default AuthSlice.reducer;

@@ -5,7 +5,7 @@ import { Navigate } from "react-router-dom";
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const authUser = useSelector((state: RootState) => state.auth.user);
+  const authUser = useSelector((state: RootState) => state.auth.name);
 
   if (!authUser) {
     return <Navigate to="/login" replace />;
